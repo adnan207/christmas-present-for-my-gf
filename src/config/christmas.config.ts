@@ -4,6 +4,7 @@ export const christmasConfig: ChristmasTemplateConfig = {
   recipientName: 'Nurani Yuningtyas',
   senderName: 'Your Man',
   occasionLabel: '25 Desember',
+  musicSrc: '/audio/backsound.mp3',
   letterHeading: 'Merry Christmas, Nurani Yuningtyas.',
   letterParagraphs: [
     'Haii sayangku, semoga Natal tahun ini terasa hangat, damai, dan penuh hal baik buat kamu. Thank you for staying by my side through all the quiet days, random laughs, and busy weeks.',

@@ -7,6 +7,7 @@ import { LetterCard } from './components/LetterCard';
 import { SnowOverlay } from './components/SnowOverlay';
 import { TreeStudio } from './components/tree/TreeStudio';
 import { christmasConfig } from './config/christmas.config';
+import { useBackgroundAudio } from './hooks/useBackgroundAudio';
 import { useTheme } from './hooks/useTheme';
 import { loadInitialState, saveTreeLocally } from './lib/template-codec';
 import type { TreeState } from './types/christmas';
@@ -18,10 +19,18 @@ export function App() {
   const [tree, setTree] = useState<TreeState>(initial.tree);
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [snowEnabled, setSnowEnabled] = useState(true);
+  const { isPlaying: musicPlaying, togglePlay: toggleMusic, ensurePlaying } = useBackgroundAudio(
+    config.musicSrc,
+  );
 
   useEffect(() => {
     document.title = `Merry Christmas, ${config.recipientName}`;
   }, [config.recipientName]);
+
+  const handleOpenEnvelope = () => {
+    setEnvelopeOpened(true);
+    ensurePlaying();
+  };
 
   const handleChangeTree = (nextTree: TreeState) => {
     setTree(nextTree);
@@ -41,9 +50,11 @@ export function App() {
         <FloatingBar
           theme={theme}
           snowEnabled={snowEnabled}
+          musicPlaying={musicPlaying}
           onToggleTheme={toggleTheme}
           onToggleSnow={() => setSnowEnabled((prev) => !prev)}
-          onJumpToLetter={() => setEnvelopeOpened(true)}
+          onToggleMusic={toggleMusic}
+          onJumpToLetter={handleOpenEnvelope}
         />
 
         <main id="top">
@@ -52,14 +63,14 @@ export function App() {
             senderName={config.senderName}
             occasionLabel={config.occasionLabel}
             isOpened={envelopeOpened}
-            onOpenEnvelope={() => setEnvelopeOpened(true)}
+            onOpenEnvelope={handleOpenEnvelope}
             onFoldEnvelope={() => setEnvelopeOpened(false)}
           />
 
           <LetterCard
             config={config}
             isOpened={envelopeOpened}
-            onOpenEnvelope={() => setEnvelopeOpened(true)}
+            onOpenEnvelope={handleOpenEnvelope}
           />
 
           <TreeStudio
@@ -74,7 +85,7 @@ export function App() {
         <footer className="mx-auto max-w-5xl border-t border-[var(--border)] px-4 pt-8 pb-14 pb-safe sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="font-display text-base font-medium text-[var(--ink)]">
-              Dear {config.recipientName} · From {config.senderName}
+              Untuk {config.recipientName} · Dari {config.senderName}
             </p>
             <a
               href="#top"

@@ -47,6 +47,7 @@ export interface ChristmasTemplateConfig {
   recipientName: string;
   senderName: string;
   occasionLabel: string;
+  musicSrc?: string;
   letterHeading: string;
   letterParagraphs: string[];
   closingLine: string;

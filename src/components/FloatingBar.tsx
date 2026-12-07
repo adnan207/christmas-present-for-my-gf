@@ -5,16 +5,20 @@ import type { ThemeMode } from '../hooks/useTheme';
 interface FloatingBarProps {
   theme: ThemeMode;
   snowEnabled: boolean;
+  musicPlaying: boolean;
   onToggleTheme: () => void;
   onToggleSnow: () => void;
+  onToggleMusic: () => void;
   onJumpToLetter: () => void;
 }
 
 export function FloatingBar({
   theme,
   snowEnabled,
+  musicPlaying,
   onToggleTheme,
   onToggleSnow,
+  onToggleMusic,
   onJumpToLetter,
 }: FloatingBarProps) {
   const countdown = getChristmasCountdown();
@@ -29,7 +33,9 @@ export function FloatingBar({
             ) : (
               <>
                 <NumberFlow value={countdown.daysRemaining} className="font-semibold tabular-nums" />
-                <span>hari menuju Natal</span>
+                <span>
+                  hari<span className="hidden sm:inline"> menuju Natal</span>
+                </span>
               </>
             )}
           </span>
@@ -39,16 +45,54 @@ export function FloatingBar({
           <a
             href="#letter"
             onClick={onJumpToLetter}
-            className="pressable inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+            className="pressable inline-flex min-h-11 items-center rounded-xl px-2.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-muted)] sm:px-3"
           >
             Surat
           </a>
           <a
             href="#tree"
-            className="pressable inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+            className="pressable inline-flex min-h-11 items-center rounded-xl px-2.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-muted)] sm:px-3"
           >
             Pohon
           </a>
+          <button
+            type="button"
+            data-audio-toggle="true"
+            onClick={onToggleMusic}
+            aria-label={musicPlaying ? 'Jeda musik latar' : 'Putar musik latar'}
+            aria-pressed={musicPlaying}
+            title={musicPlaying ? 'Musik aktif (ketuk untuk jeda)' : 'Putar musik Natal'}
+            className={`pressable inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border cursor-pointer ${
+              musicPlaying
+                ? 'border-[var(--primary)] bg-[var(--surface-muted)] text-[var(--ink)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]'
+            }`}
+          >
+            {musicPlaying ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 18V5l10-2v13"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+                <circle cx="16.5" cy="16" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 18V5l10-2v13M3 3l18 18"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            )}
+          </button>
           <button
             type="button"
             onClick={onToggleSnow}
